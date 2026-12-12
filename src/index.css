@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 100% -10%, rgba(176, 222, 56, 0.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(168, 107, 62, 0.08), transparent 60%),
+      #fbf7ec;
+    background-attachment: fixed;
+  }
+  ::selection { background: #def59d; color: #0f2a1b; }
+  h1, h2, h3, .font-display { font-family: 'Fraunces Variable', Georgia, serif; font-optical-sizing: auto; letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid #92c41a; outline-offset: 2px; border-radius: 6px; }
+  input[type='date']::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
+}
+
+@layer components {
+  .card { @apply rounded-3xl border border-forest-900/[0.06] bg-white/80 shadow-soft backdrop-blur-sm; }
+  .card-hover { @apply transition duration-300 hover:-translate-y-0.5 hover:shadow-lift; }
+  .btn { @apply inline-flex select-none items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition duration-200 active:scale-[.97] disabled:pointer-events-none disabled:opacity-50; }
+  .btn-primary { @apply btn bg-forest-800 text-cream-50 shadow-soft hover:bg-forest-700 hover:shadow-lift; }
+  .btn-lime { @apply btn bg-lime-400 text-forest-950 hover:bg-lime-300 hover:shadow-glow; }
+  .btn-ghost { @apply btn text-forest-800 hover:bg-forest-900/5; }
+  .btn-outline { @apply btn border border-forest-900/15 bg-white/70 text-forest-800 hover:border-forest-900/30 hover:bg-white; }
+  .btn-danger { @apply btn bg-clay-500 text-white hover:bg-clay-600; }
+  .icon-btn { @apply inline-flex h-10 w-10 items-center justify-center rounded-full text-forest-700 transition hover:bg-forest-900/5 active:scale-90; }
+  .input { @apply w-full rounded-2xl border border-forest-900/10 bg-white/90 px-4 py-2.5 text-sm text-forest-950 placeholder:text-forest-900/35 transition focus:border-lime-500 focus:outline-none focus:ring-4 focus:ring-lime-300/30; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-forest-800/60; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition duration-200 active:scale-95; }
+  .chip-off { @apply chip border-forest-900/10 bg-white/70 text-forest-800 hover:border-forest-900/25; }
+  .chip-on { @apply chip border-forest-800 bg-forest-800 text-cream-50; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-earth-600; }
+  .pill { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  .grain { position: relative; }
+  .grain::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.08; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .stagger > * { animation: fade-up .5s cubic-bezier(.2,.7,.2,1) both; }
+  .stagger > *:nth-child(1) { animation-delay: .02s } .stagger > *:nth-child(2) { animation-delay: .06s }
+  .stagger > *:nth-child(3) { animation-delay: .10s } .stagger > *:nth-child(4) { animation-delay: .14s }
+  .stagger > *:nth-child(5) { animation-delay: .18s } .stagger > *:nth-child(6) { animation-delay: .22s }
+  .stagger > *:nth-child(7) { animation-delay: .26s } .stagger > *:nth-child(8) { animation-delay: .30s }
+  .stagger > *:nth-child(n+9) { animation-delay: .34s }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
